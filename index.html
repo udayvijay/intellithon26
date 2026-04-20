@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rinn Rakshak — Loan Contract Analyzer</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;0,9..40,800;1,9..40,400&family=DM+Serif+Display:ital@0;1&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind (layout utilities) -->
+  <script src="style.css"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans:  ['DM Sans',          'sans-serif'],
+            serif: ['DM Serif Display', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- App Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <script src="app.js "></script>
+
+
+<!-- ═══════════════════════════════════════════════
+     NAVIGATION
+     ═══════════════════════════════════════════════ -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo" onclick="showPage('home')">⚖️ Rinn Rakshak</div>
+
+    <div class="nav-links">
+      <a href="#" id="nav-home"   onclick="showPage('home');  return false">Mission</a>
+      <a href="#" id="nav-scan"   onclick="showPage('scan');  return false">Scan Contract</a>
+      <a href="#" id="nav-report" onclick="showPage('report');return false">Risk Reports</a>
+      <a href="#" id="nav-rbi"    onclick="showPage('rbi');   return false">RBI Guidelines</a>
+      <button class="btn-primary" onclick="showPage('scan')">Upload Contract</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: HOME / LANDING
+     ═══════════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-badge">🛡️ Powered by AI · RBI 2024 Framework</div>
+    <h1>Protecting Rural Borrowers<br>from <em>Predatory Loans</em></h1>
+    <p>Upload your microfinance loan agreement and get an instant AI analysis that flags hidden clauses, illegal charges, and violations of RBI's Fair Practice Code — in plain language you can understand.</p>
+    <div class="hero-cta">
+      <button class="cta-main" onclick="showPage('scan')">
+        <span class="material-symbols-outlined fill-icon" style="font-size:20px">document_scanner</span>
+        Scan My Contract
+      </button>
+      <button class="cta-sec" onclick="showPage('rbi')">View RBI Guidelines</button>
+    </div>
+  </div>
+
+  <!-- Stats Bar -->
+  <div style="max-width:1100px;margin:0 auto;padding:0 2rem">
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="num">4,800+</div>
+        <div class="label">Contracts Analyzed</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">₹12Cr</div>
+        <div class="label">Illegal Charges Found</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">93%</div>
+        <div class="label">Accuracy Rate</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">18</div>
+        <div class="label">States Covered</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mission -->
+  <div class="mission-section" style="margin-top:3rem">
+    <div class="mission-inner">
+      <h2>Why Rinn Rakshak Exists</h2>
+      <p>Millions of rural borrowers in India sign microfinance contracts without understanding the legal language buried inside. Hidden penalty clauses, compounding fees, and coercive terms trap families in debt spirals. We built Rinn Rakshak — "Loan Guardian" — to put the power of legal analysis in every borrower's hands, for free.</p>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <div class="features">
+    <h2>How We Protect You</h2>
+    <div class="feature-grid">
+
+      <div class="feature-card">
+        <div class="feature-icon"><span class="material-symbols-outlined fill-icon">gavel</span></div>
+        <h3>RBI Compliance Check</h3>
+        <p>Every clause is cross-referenced against the RBI Microfinance Regulatory Framework 2024 and NBFC-MFI Master Directions.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon"><span class="material-symbols-outlined fill-icon">warning</span></div>
+        <h3>Predatory Clause Detection</h3>
+        <p>AI identifies acceleration clauses, compounding penalties, and hidden processing fees that violate fair practice codes.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon"><span class="material-symbols-outlined fill-icon">translate</span></div>
+        <h3>Plain Language Summaries</h3>
+        <p>Complex legal jargon is translated into simple explanations so any borrower can understand what they're signing.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon"><span class="material-symbols-outlined fill-icon">share</span></div>
+        <h3>Share &amp; Report</h3>
+        <p>Download your risk report and share with NGOs, legal aid groups, or file complaints with the RBI ombudsman.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon"><span class="material-symbols-outlined fill-icon">lock</span></div>
+        <h3>100% Private</h3>
+        <p>Your contract is analyzed in real-time and never stored. We protect your financial privacy absolutely.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon"><span class="material-symbols-outlined fill-icon">language</span></div>
+        <h3>Multi-lingual Support</h3>
+        <p>Analysis available in Hindi, Tamil, Telugu, Bengali, Marathi and more regional languages. Coming soon.</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: SCAN CONTRACT
+     ═══════════════════════════════════════════════ -->
+<div class="page" id="page-scan">
+  <div class="scan-container">
+    <h1>Scan Your Loan Contract</h1>
+    <p class="sub">Upload a PDF/image or paste the contract text below. Our AI will analyze it against RBI guidelines in seconds.</p>
+
+    <!-- Hidden file input triggered by clicking the upload zone -->
+    <input type="file" id="file-input" accept=".pdf,.jpg,.jpeg,.png,.txt,.doc,.docx" />
+
+    <!-- Upload Drop Zone -->
+    <div class="upload-zone" id="upload-zone"
+         onclick="document.getElementById('file-input').click()"
+         ondragover="handleDragOver(event)"
+         ondragleave="handleDragLeave(event)"
+         ondrop="handleDrop(event)">
+      <div class="material-symbols-outlined u-icon fill-icon" id="upload-icon">cloud_upload</div>
+      <h3 id="upload-title">Drop your contract here or click to browse</h3>
+      <p id="upload-sub">PDF, TXT, JPG, PNG · Max 10MB</p>
+    </div>
+
+    <!-- Progress Bar (shown during analysis) -->
+    <div class="progress-bar" id="progress-bar">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <!-- Divider -->
+    <div style="text-align:center;margin:1.5rem 0;color:var(--muted);font-size:0.85rem;font-weight:600">
+      — OR PASTE CONTRACT TEXT —
+    </div>
+
+    <!-- Paste Text Area -->
+    <div class="paste-section">
+      <label>Contract Text</label>
+      <textarea id="contract-text"
+        placeholder="Paste the text of your loan agreement here. For example: 'In the event of a single missed payment, the entire remaining principal and interest becomes due immediately within 48 hours. A late fee of 2% per day will be added to the principal balance...'">
+      </textarea>
+    </div>
+
+    <!-- Analyze Button -->
+    <button class="analyze-btn" id="analyze-btn" onclick="startAnalysis()">
+      <span class="material-symbols-outlined fill-icon">search</span>
+      Analyze Contract
+    </button>
+
+    <!-- Scanning Spinner -->
+    <div class="scanning-status" id="scanning-status">
+      <div class="scan-anim"></div>
+      <p id="scan-msg">Initializing AI analysis...</p>
+    </div>
+
+    <!-- Example Contracts -->
+    <div style="margin-top:2.5rem">
+      <div style="font-size:0.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:1rem">
+        Try an Example Contract
+      </div>
+      <div class="examples-grid">
+        <div class="example-card" onclick="loadExample('predatory')">
+          <h4>🚨 High-Risk Agreement</h4>
+          <p>Contains acceleration clause &amp; compounding late fees — typical predatory pattern</p>
+        </div>
+        <div class="example-card" onclick="loadExample('moderate')">
+          <h4>⚠️ Moderate Risk Agreement</h4>
+          <p>Has some cautionary clauses but mostly RBI compliant terms</p>
+        </div>
+        <div class="example-card" onclick="loadExample('compliant')">
+          <h4>✅ Fully Compliant Agreement</h4>
+          <p>Model RBI-compliant microfinance contract with all fair practice codes met</p>
+        </div>
+        <div class="example-card" onclick="loadExample('complex')">
+          <h4>🔍 Complex NBFC Agreement</h4>
+          <p>Multi-clause agreement with hidden processing fees and FOIR violations</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: RISK REPORT
+     ═══════════════════════════════════════════════ -->
+<div class="page" id="page-report">
+  <div class="report-inner">
+
+    <!-- Report Header -->
+    <div class="report-header">
+      <div class="report-header-left">
+        <div class="badge">
+          <span class="material-symbols-outlined fill-icon" style="font-size:16px">verified_user</span>
+          AI Analysis Complete
+        </div>
+        <h1 id="report-title">Loan Agreement #8291-B</h1>
+        <p class="subtitle" id="report-subtitle">Verified against RBI Microfinance Regulatory Framework 2024</p>
+      </div>
+      <div class="report-header-right">
+        <button class="btn-ghost" onclick="shareReport()">
+          <span class="material-symbols-outlined" style="font-size:18px">share</span> Share
+        </button>
+        <button class="btn-primary" onclick="downloadReport()">
+          <span class="material-symbols-outlined fill-icon" style="font-size:18px">download</span> Download
+        </button>
+      </div>
+    </div>
+
+    <!-- Two-column Layout -->
+    <div class="report-layout">
+
+      <!-- Left: Document Preview + Breakdown -->
+      <div>
+        <div class="doc-preview">
+          <div class="doc-preview-header">
+            <span>Original Document Scan</span>
+            <div style="display:flex;gap:4px">
+              <button class="btn-ghost" style="padding:6px" onclick="showModal('zoom')">
+                <span class="material-symbols-outlined" style="font-size:16px">zoom_in</span>
+              </button>
+              <button class="btn-ghost" style="padding:6px" onclick="showModal('full')">
+                <span class="material-symbols-outlined" style="font-size:16px">open_in_full</span>
+              </button>
+            </div>
+          </div>
+          <div class="doc-img-wrap">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoJQE56pp3nAcUS7Yh3ic2VAAB-QSxkl2g_aHQu-FAAcqmbfvW0uFctIoZ6BmdrNrQ2k9feDLS5R5Xi2nwAq7DyxgI3jB73vSXULeXv3qDwPhjZEM2IgSNmIBcW-meQ6EFLMK1VLHvnyOvFRdNgFe48Ryj9BHuHNiGdkUEGrbQNT4TBm2KHIIy8YGacX07zNhxWiDxeSQeCVEC9CoUfPAXEUQGzxZrtTFj1ouAntStVWGu8VgLUNXFfz9yKoBrn7IooyEAv7V-busx"
+                 alt="Loan contract document" />
+            <div class="highlight-overlay" style="top:22%;background:rgba(183,28,28,0.12);border-left:4px solid #b71c1c;"></div>
+            <div class="highlight-overlay" style="top:38%;right:30%;background:rgba(255,143,0,0.12);border-left:4px solid #ff8f00;"></div>
+          </div>
+          <div class="doc-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:#b71c1c"></div>Predatory</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#ff8f00"></div>Caution</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--green-mid)"></div>Compliant</div>
+          </div>
+        </div>
+
+        <!-- Category Breakdown -->
+        <div style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:1.5rem;margin-top:1rem">
+          <h3 style="font-size:0.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:1rem">
+            Category Breakdown
+          </h3>
+          <div id="breakdown-bars"></div>
+        </div>
+      </div>
+
+      <!-- Right: Score + Clauses + Actions -->
+      <div>
+
+        <!-- Score Summary -->
+        <div class="summary-grid">
+          <div class="score-card">
+            <h3>Overall Risk Score</h3>
+            <div>
+              <span class="score-num" id="risk-score" style="color:#e65100">64</span>
+              <span class="score-denom">/ 100</span>
+            </div>
+            <div class="score-bar-wrap" style="margin-top:1rem">
+              <div class="score-bar-track">
+                <div class="score-bar-fill" id="score-bar" style="width:64%;background:#e65100"></div>
+              </div>
+            </div>
+            <p class="score-desc" id="score-desc">Moderate risk detected. 2 predatory clauses identified.</p>
+          </div>
+          <div class="guard-card">
+            <span class="material-symbols-outlined fill-icon" style="font-size:40px;color:var(--green-dark)">shield_with_heart</span>
+            <h4>Guardian Status</h4>
+            <div class="guard-badge">Protected</div>
+          </div>
+        </div>
+
+        <!-- Clause Analysis -->
+        <div class="analysis-section">
+          <h2>Detailed Clause Analysis</h2>
+          <div id="clauses-container"></div>
+        </div>
+
+        <!-- Action Steps -->
+        <div style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:1.75rem;margin-top:1.5rem">
+          <h3 style="font-weight:700;font-size:1rem;color:var(--text);margin-bottom:1rem">💡 What You Can Do</h3>
+          <div id="actions-list" style="display:flex;flex-direction:column;gap:0.75rem"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: RBI GUIDELINES
+     ═══════════════════════════════════════════════ -->
+<div class="page" id="page-rbi">
+  <div class="rbi-inner">
+    <h1>RBI Microfinance Guidelines 2024</h1>
+    <p class="sub">Complete reference guide to RBI's regulatory framework for microfinance and NBFC-MFI institutions.</p>
+
+    <div class="search-bar">
+      <input type="text" id="rbi-search" placeholder="Search guidelines..." oninput="filterGuidelines()" />
+      <button class="btn-primary" onclick="filterGuidelines()">
+        <span class="material-symbols-outlined" style="font-size:18px">search</span>
+      </button>
+    </div>
+
+    <div class="filter-chips">
+      <div class="chip active"  onclick="setFilter('all',       this)">All Guidelines</div>
+      <div class="chip"         onclick="setFilter('interest',  this)">Interest Rates</div>
+      <div class="chip"         onclick="setFilter('penalty',   this)">Penalties &amp; Fees</div>
+      <div class="chip"         onclick="setFilter('repayment', this)">Repayment</div>
+      <div class="chip"         onclick="setFilter('grievance', this)">Grievance</div>
+      <div class="chip"         onclick="setFilter('disclosure',this)">Disclosure</div>
+    </div>
+
+    <div id="guidelines-container"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     MODAL
+     ═══════════════════════════════════════════════ -->
+<div class="modal-bg" id="modal-bg" onclick="closeModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">
+      <span class="material-symbols-outlined">close</span>
+    </button>
+    <h2 id="modal-title"></h2>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     TOAST
+     ═══════════════════════════════════════════════ -->
+<div id="toast"></div>
+
+<!-- App Logic -->
+<script src="app.js"></script>
+
+</body>
+</html>
